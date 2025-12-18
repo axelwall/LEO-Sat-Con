@@ -1,0 +1,695 @@
+---
+title: "Low Earth Orbit (LEO) Satellite Wi-Fi Strength Under Forest Canopies"
+author: "<span style='font-size: 0.9em; font-style: italic;'>Axel Wall</span>"
+date: "<span style='font-size: 0.9em; font-style: italic;'>2025-12-19</span>"
+output:
+  html_document:
+    toc: false
+    number_sections: true
+---
+
+# Chapter 1. Introduction {-}
+
+## 1.1 Institution {-}
+
+This research was conducted at the University of Idaho in fulfillment of Axel Wall's Master's thesis requirement.
+
+## 1.2 Background {-}
+
+  The forestry sector faces unique challenges in adopting modern technologies due to the limitations of working in rural forested areas. Lack of reliable internet connectivity coupled with canopy obstruction creates an added challenge in utilizing multiple new technologies that are important for digital transformation (Barker & Pinard 2001; Keefe et al. 2018). The complexity and challenging conditions of remote forest environments often impede digitization and networking (Hoenigsberger 2024).
+
+  Positioning methods like GNSS paired with radio (GNSS-RF) (Wempe et al. 2017; Zimbelman et al. 2018; Venanzi 2023), Ultra-Wideband (UWB), Radio Frequency Identification (RFID) transmitters, Inertial Navigation Systems (INS), and tethered drones as radio relays (Bohm et al. 2024) have all been evaluated as possible positioning methods to facilitate accurate, location-based analytics in forests (Keefe et al. 2019).
+
+  Use of GNSS is common, but forest canopy affects both horizontal and vertical accuracy (Pirti 2008; Sigrist et al. 2010; Wempe et al. 2017; Zimbelman et al. 2018). These technologies often fall short in delivering the accuracy needed for safety applications and the mechanisms for precise machine navigation that have been common in agricultural equipment for decades (Zimbelman et al. 2017; Zimbelman et al. 2018; Keefe et al. 2019).
+
+  In addition to challenges with accurate positioning of mobile equipment and human resources working in forests, the remote location of most operational forestry activities also means that cellular communication networks are often unavailable. This lack of connectivity is an impediment to advancing future forestry methods as it makes real-time utilization of lidar-derived forest inventory data, equipment onboard computer information, and other high-throughput data sharing infeasible (Keefe et al. 2019; Keefe et al. 2022).
+
+## 1.3 Starlink LEO Satellite network {-}
+  The emergence of Low Earth Orbit (LEO) satellite constellations presents a promising solution to the connectivity challenges faced by the forestry community. In recent years, many corporations have launched their own LEO communication satellite constellations, such as Starlink, Iridium, and OneWeb. SpaceX's Starlink offers high-speed, low-latency (He et al. 2024; Li et al. 2021; Ma et al. 2024) internet access in remote locations (Shaengchart et al. 2025). LEO satellites operate at a much closer distance than traditional geostationary satellite distance of 35,780 km (Ma et al. 2023), with one of the five LEO satellite orbital shells being only 550 km away (FCC 2021). This proximity allows for reduced signal travel time, resulting in lower latency and faster internet speeds (Kassem 2022; Cheng et al. 2021). Moreover, the constellation design of LEO satellite networks ensures consistent coverage across the globe (Ma et al. 2023), making them particularly well-suited for use in remote forested areas. Because Starlink has more than 2500 satellites in orbit, the overall capacity of the network is high (Kassem 2022). For these reasons, LEO satellites have the potential to help bridge the digital divide in rural and forested areas.
+
+  While LEO satellites for smart forestry applications have potential, there is a gap in scientific literature regarding their use in forested environments. The dense canopy cover and varying stand densities in forests of the western U.S. pose unique challenges for satellite signal reception if LEO satellites are to be used with forestry equipment. Many of the same interference issues that have traditionally reduced the accuracy of GNSS-based positioning could also impact LEO satellite connectivity, as well as the quality of subsequent WiFi networks established once connection to the constellation is achieved. Understanding how these factors impact the range and effectiveness of LEO satellite receivers and the connectivity of LEO-based internet networks in a range of forest structures is crucial for understanding their potential integration into smart forestry operations.
+
+
+## 1.4 Study Sites {-}
+
+  The study occurred on the University of Idaho Experimental Forest (UIEF), northeast of Moscow, Idaho. The UIEF is a mixed conifer forest that covers 3,400 hectares on the Palouse Range. The UIEF has slopes ranging from 0 to 75% and diverse, primarily mixed-species stands comprised of Douglas-fir (*Pseudotsuga menziesii*), Grand fir (*Abies grandis*), Western white pine (*Pinus monticola*), Western larch (*Larix occidentalis*), Western red cedar (*Thuja plicata*), lodgepole pine (*Pinus contorta*), Ponderosa pine (*Pinus ponderosa*), and Engelmann spruce (*Picea engelmannii*).
+
+  The UIEF is an actively managed operational research forest with a variety of silvicultural systems including uneven-aged and even-aged management and also includes several Special Management Areas (SMAs) prioritized to conserve unique forest habitat types for research and teaching. Because of complex management history, Stand Density Index (SDI) varies widely and provides an excellent opportunity for evaluating vegetation impacts on satellite-based network connectivity and network speed.
+
+<div style="text-align: center;">
+
+```{r fig-experimental-design, echo=FALSE, out.width="60%", fig.cap="Figure 1. Experimental design with all 30 plot locations on the UIEF, identified by white circles. Individual plot design (bottom right) is shown, with a star indicating the plot center and Starlink satellite receiver dish and router location, and each circle representing a speed test location. Plot center design is also shown (bottom left).", fig.align='center'}
+knitr::include_graphics("C:/Users/andreawall/OneDrive - University of Idaho/COGS (College of Graduate Studies)/Research/Starlink/Figures and pictures/Final figures for Starlink manuscript/Figure_1.jpg")
+```
+
+</div>
+
+## 1.5 Data collection {-}
+  At the plot center, the router was fastened onto the top of the conduit pipe using a strap. The Starlink receiver dish was placed on a 5-ft tripod pole mount, adjacent to the plot center on the flattest ground. While the position of the tripod may vary slightly due to uneven forest floor, the dish was consistently oriented to magnetic north before sampling.
+  
+  The Starlink dish and router were connected to a power bank. When the power bank was turned on, the researcher started a timer to determine connection time. The researcher recorded the amount of time it took for the Starlink to connect successfully, as indicated by the lights on the router. Successful connection was indicated by all lights remaining illuminated on the router and a speed test executed at the plot center. The researcher waited a maximum of 90 minutes for the Starlink to connect at each plot center location. If the Starlink did not connect in 90 minutes, the researchers moved on to another plot. If the Starlink dish connected within 90 minutes but failed to produce a speed test, it was not considered connected.
+  
+  A 50-meter tape was pulled from the plot center to magnetic north, then east, south, and west at 50 m. A speed test was run at the plot center facing north, then at 10-meter intervals (0–50 m). This was repeated in all four cardinal directions. In total, 21 speed tests were run after successful connection, with one speed test at the center and five tests run along each of the four transects. Cellular LTE roaming was turned off, and all other applications on the phone were closed before running the test. Using an iPhone 14, the researcher recorded download speed, upload speed, latency, and jitter with the Ookla’s speed test (Ookla, Seattle, WA). This speed app was chosen because it is a commonly used and accepted internet speed metric with over 11 million Ookla speed tests run daily on average (Ookla 2024). If the speed test failed or produced an incomplete speed test, missing data were counted as zero. A complete speed test consisted of a recorded upload speed and download speed.
+  
+  Stand Density Index (SDI), Leaf Area Index (LAI), and Rumple Index (RI) for each 50-meter plot were estimated using an individual tree segmentation algorithm and predicted single tree attributes derived from 2022 ALS lidar point clouds. A model was created in ArcGIS Pro to extract the point cloud content in a 50-meter buffer surrounding each plot center. Individual tree segmentation and stand metrics were calculated using functions in the lidR (Roussel et al. 2020; Roussel & Auty 2025), lidaRtRee (Monnet 2025), terra (Hijmans 2025), and sf (Pebesma 2018; Pebsma & Bivand 2023) packages. Using the watershed segmentation algorithm, canopy height models were created from the point clouds. Tree-level attributes were derived from the canopy height model using regional allometric equations relating tree height to diameter at breast height. Individual tree polygons identified from the canopy height model were assigned estimated heights, and diameter at breast height was predicted using height-to-diameter relationships. Stand level metrics such as SDI, LAI, and RI were calculated by aggregating predicted single-tree attributes within each 50-meter plot. Vegetation cover (%) was estimated with terrestrial lidar scans (TLS) recorded at the plot centers in 2024
+  
+## 1.6 Project Objectives {-}
+
+  The overall objective of this research was to evaluate the feasibility and performance of Low Earth Orbit (LEO) satellite–based internet connectivity under forest canopies in mixed conifer forests of the Inland Northwest, with a specific focus on understanding how forest structural characteristics influence connectivity reliability and network performance.
+
+Our research questions were as follows:
+
+1. Do stand density index (SDI), rumple index, leaf area index (LAI), and vegetation cover affect the probability of connection between a Starlink receiver and the LEO satellite constellation across a range of forest stand conditions in mixed conifer forest types of the Inland Northwest?
+
+2. Do stand density index (SDI), rumple index, leaf area index (LAI), and vegetation cover affect the time required for a Starlink receiver to establish a connection with the LEO satellite constellation across a range of conditions in mixed conifer forests?
+
+3. Do distance from the Starlink dish, stand density index (SDI), rumple index, leaf area index (LAI), and vegetation cover affect download and upload speeds of Starlink LEO satellite internet across a range of forest stand conditions?
+
+# Chapter 2. Database Creation {-}
+
+Data collected for this project includes individual plot metrics and connection metrics. The plot metrics table includes Plot ID (primary key), Transect (N, S, E, W), Distance from the router (10, 20, 30, 40, and 50 meters), Stand Density Index (SDI), Rumple Index (RI), Leaf Area Index (LAI), and Vegetation Cover (VC). The connection measurements table includes Connection ID, Plot ID (foreign key), Connection Time (s), Upload and Download speeds (Mbps), Latency, and Jitter.
+
+```{r fig-example, echo=FALSE, fig.align='center', out.width="60%", fig.cap="Figure 2. Relational database design"}
+knitr::include_graphics(
+  "C:/Users/andreawall/OneDrive - University of Idaho/COGS (College of Graduate Studies)/WLF 5530/RelationalDatabaseDesign.png"
+)
+```
+
+## 2.1 Load required packages and initiate database building {-}
+
+Load the DBI and RSQLite packages into R and initiate a connection between R and SQLite by creating the database file
+
+```{r, echo = TRUE, results = "hide", warning = FALSE, message = FALSE}
+library(DBI)
+library(RSQLite)
+library(dplyr)
+library(tidyverse)
+library(ggplot2)
+```
+
+Create the database 
+
+```{r, echo = TRUE, eval = TRUE, results = "hide"}
+Starlink <- dbConnect(SQLite(), "Data/Starlink")
+```
+
+```{r, echo = FALSE, eval = TRUE, results = "hide"}
+dbExecute(Starlink, "DROP TABLE IF EXISTS connection_metrics;")
+dbExecute(Starlink, "DROP TABLE IF EXISTS plot_metrics;")
+```
+
+## 2.2 Create Plot Table {-}
+
+Create plot metrics table 
+
+```{r, echo = TRUE, eval = TRUE, results = "hide"}
+dbExecute(Starlink, "
+CREATE TABLE plot_metrics (
+  PlotID INTEGER NOT NULL,
+  Transect TEXT CHECK (Transect IN ('C', 'N', 'S', 'E', 'W')),
+  Distance REAL CHECK (Distance IN (0, 10, 20, 30, 40, 50)),
+  RI REAL,
+  SDI REAL,
+  LAI REAL,
+  VC REAL,
+  PRIMARY KEY (PlotID, Transect, Distance)
+);
+")
+```
+
+Load plot metrics csv into R
+
+```{r, echo = TRUE}
+plot_metrics <- read.csv("C:/Users/andreawall/OneDrive - University of Idaho/COGS (College of Graduate Studies)/Research/Starlink/Data/plot_metrics.csv", stringsAsFactors = FALSE)
+```
+
+```{r, echo = FALSE, eval = TRUE, results = "hide"}
+# Clean transect values
+plot_metrics <- plot_metrics %>%
+  mutate(
+    Transect = trimws(toupper(Transect))
+  )
+
+# Remove duplicate plot/transect/distance combinations
+plot_metrics <- plot_metrics %>%
+  distinct(PlotID, Transect, Distance, .keep_all = TRUE)
+```
+
+Write plot table
+
+```{r, echo = TRUE}
+dbWriteTable(Starlink, "plot_metrics", plot_metrics, append = TRUE)
+```
+
+## 2.3 Create Connection Measurements Table {-}
+
+Create connection measurements table 
+
+```{r, echo = TRUE, eval = TRUE, results = "hide"}
+dbExecute(Starlink, "
+CREATE TABLE connection_metrics (
+ConnectionID INTEGER NOT NULL,
+PlotID INTEGER NOT NULL,
+ConnectionTime REAL,
+UploadSpeed REAL,
+DownloadSpeed REAL,
+Latency REAL,
+Jitter REAL,
+PRIMARY KEY (ConnectionID)
+);
+")
+```
+
+Read connection measurements csv into R
+
+```{r, echo = TRUE}
+connection_metrics <- read.csv("C:/Users/andreawall/OneDrive - University of Idaho/COGS (College of Graduate Studies)/Research/Starlink/Data/connection_metrics.csv", stringsAsFactors = FALSE)
+```
+
+Write connection table
+
+```{r, echo = TRUE}
+# Write connection table (correct table!)
+dbWriteTable(Starlink, "connection_metrics", connection_metrics, append = TRUE)
+```
+
+Confirm that tables were created properly
+
+```{r, echo = TRUE}
+dbListTables(Starlink)
+```
+
+## 2.4 Check Data Tables {-}
+
+Check plot metrics table
+
+```{r, echo = TRUE, eval = TRUE}
+dbGetQuery(Starlink, "SELECT * FROM plot_metrics LIMIT 5;")
+```
+
+Check connection metrics tables
+
+```{r, echo = TRUE, eval = TRUE}
+dbGetQuery(Starlink, "SELECT * FROM connection_metrics LIMIT 5;")
+```
+
+# Chapter 3 Data cleaning {-}
+
+The data preparation and cleaning steps are as follows; 
+
+1. The plot‐level and connection‐level datasets were imported from the SQLite database into R.
+
+2. The two datasets were joined using the plot identifier to associate connectivity measurements with plot, transect, and distance information.
+
+3. For each plot, transect, and distance combination, only the first connection attempt was retained.
+
+4. Missing values in download speed, upload speed, latency, and jitter were replaced with zeros.
+
+5. Distance values were verified and converted to numeric format where necessary.
+
+6. Summary statistics were calculated by averaging connectivity metrics within each distance ring for each plot
+
+## 3.1 Load data from database {-}
+Load the Starlink database and its tables.
+
+Load database
+
+```{r, echo = TRUE, eval = TRUE}
+StarlinkData <- dbGetQuery(
+  Starlink,
+  "
+  SELECT
+    c.ConnectionID,
+    c.PlotID,
+    p.Transect,
+    p.Distance,
+    c.ConnectionTime,
+    c.DownloadSpeed,
+    c.UploadSpeed,
+    c.Latency,
+    c.Jitter
+  FROM connection_metrics c
+  JOIN plot_metrics p
+    ON c.PlotID = p.PlotID
+  ORDER BY c.ConnectionTime
+  "
+)
+```
+
+Check that data was loaded properly
+
+```{r, echo = TRUE, eval = TRUE}
+head(StarlinkData)
+```
+
+## 3.2 Keep only first attempt at each distance interval per Plot {-}
+
+This code removes the second and third attempt at each speed test, so only the results from the first test are kept
+
+```{r, echo = TRUE, eval = TRUE}
+StarlinkData <- StarlinkData %>%
+  group_by(PlotID, Transect, Distance) %>%
+  slice(1) %>%
+  ungroup()
+
+head(StarlinkData)
+```
+
+## 3.3 Replace missing values with 0 {-}
+
+This code replaces missing values from failed speed tests with 0 to reduce the averages
+
+```{r, echo = TRUE, eval = TRUE}
+columns_to_replace <- c(
+  "DownloadSpeed",
+  "UploadSpeed",
+  "Latency",
+  "Jitter"
+)
+
+StarlinkData[columns_to_replace] <- lapply(
+  StarlinkData[columns_to_replace],
+  function(x) ifelse(is.na(x), 0, x)
+)
+```
+
+## 3.4 Calculate averages per distance ring per plot {-}
+
+This code averages download and upload speeds in Mbps as well as latency and jitter
+
+```{r, echo = TRUE, eval = TRUE}
+StarlinkData2 <- StarlinkData %>%
+  group_by(PlotID, Distance) %>%
+  mutate(
+    avg_down_sp = mean(DownloadSpeed),
+    avg_up_sp   = mean(UploadSpeed),
+    avg_latency = mean(Latency),
+    avg_jitter  = mean(Jitter)
+  ) %>%
+  ungroup()
+
+head(StarlinkData2)
+```
+
+# Chapter 4 Data visualizations {-}
+
+Figures were generated separately and imported into this document to ensure consistent formatting across outputs.
+
+## 4.1 Linear Regression for Connection Time {-}
+
+Parse "MM:SS" or numeric seconds into numeric seconds
+
+```{r, echo = TRUE, eval = TRUE}
+parse_time_sec <- function(vec) {
+  sapply(vec, function(x) {
+    if (is.null(x) || is.na(x) || x == "") return(NA_real_)
+    x <- as.character(x)
+    if (grepl("^[0-9]+:[0-9]{1,2}$", x)) {
+      parts <- strsplit(x, ":")[[1]]
+      mins <- suppressWarnings(as.numeric(parts[1]))
+      secs <- suppressWarnings(as.numeric(parts[2]))
+      if (is.na(mins) || is.na(secs)) return(NA_real_)
+      return(mins * 60 + secs)
+    }
+    if (grepl("^[0-9]+(\\.[0-9]+)?$", x)) return(as.numeric(x))
+    return(NA_real_)
+  }, USE.NAMES = FALSE)
+}
+```
+
+Pull data from SQLite and join tables 
+
+```{r, echo = TRUE, eval = TRUE}
+StarlinkConSp <- dbGetQuery(
+  Starlink,
+  "
+  SELECT
+    c.PlotID,
+    c.ConnectionTime,
+    p.SDI,
+    p.LAI,
+    p.RI,
+    p.VC
+  FROM connection_metrics c
+  JOIN plot_metrics p
+    ON c.PlotID = p.PlotID
+  "
+)
+```
+
+Cleaning and conversions
+```{r, echo = TRUE, eval = TRUE, warning = FALSE}
+StarlinkConSp <- StarlinkConSp %>%
+  mutate(
+    con_sp_raw = as.character(ConnectionTime),
+    con_sp_sec = parse_time_sec(con_sp_raw)
+  )
+```
+
+Keep only successful connections for analysis
+
+```{r, echo = TRUE, eval = TRUE, warning = FALSE}
+StarlinkConSp_success <- StarlinkConSp %>%
+  filter(!is.na(con_sp_sec))
+```
+
+Reshape to long format for plotting
+
+```{r, echo = TRUE, eval = TRUE, warning = FALSE}
+long_df <- StarlinkConSp_success %>%
+  pivot_longer(
+    cols = c(SDI, LAI, RI, VC),
+    names_to = "variable",
+    values_to = "value"
+  )
+```
+
+Identify labels
+
+```{r, echo = TRUE, eval = TRUE, warning = FALSE}
+variable_labels <- c(
+  SDI = "Stand Density Index",
+  LAI = "Leaf Area Index (m²/m²)",
+  RI  = "Rumple Index",
+  VC  = "Vegetation Cover (%)"
+)
+```
+
+Plot linear regression
+
+```{r, echo = TRUE, eval = FALSE, warning = FALSE}
+p <- ggplot(long_df, aes(x = value, y = con_sp_sec)) +
+  geom_point(size = 4, alpha = 0.8, color = "darkgreen") +
+  geom_smooth(method = "lm", se = TRUE, color = "black", size = 1.5) +
+  facet_wrap(
+    ~ variable,
+    scales = "free_x",
+    ncol = 2,
+    labeller = labeller(variable = variable_labels)
+  ) +
+  scale_y_continuous(
+    labels = function(x) {
+      mins <- floor(x / 60)
+      secs <- round(x %% 60)
+      sprintf("%02d:%02d", mins, secs)
+    }
+  ) +
+  labs(
+    x = "Vegetation Metric Value",
+    y = "Connection Time (MM:SS)"
+  ) +
+  theme_classic(base_size = 26) +
+  theme(
+    axis.title = element_text(size = 34, face = "bold"),
+    axis.text = element_text(size = 26),
+    strip.text = element_text(size = 32, face = "bold"),
+    panel.grid = element_blank(),
+    strip.background = element_rect(fill = "gold", color = NA)
+  )
+
+```
+
+<div style="text-align: center;">
+
+```{r fig-figure-3, echo=FALSE, out.width="60%", fig.cap="Figure 3. Linear regression between connection time and stand characteristics (Leaf Area Index, Rumple Index, Stand Density Index, and vegetation cover). Each panel illustrates the direction and magnitude of association between canopy structure and time to connection. Regression lines and confidence intervals highlight trends in how increasing canopy density and structural complexity relate to longer connection times. Data points represent connection times for 19 plots that successfully established connection within 90 minutes.", fig.align='center'}
+knitr::include_graphics("C:/Users/andreawall/OneDrive - University of Idaho/COGS (College of Graduate Studies)/Research/Starlink/Figures and pictures/Final figures for Starlink manuscript/Figure_3.png")
+```
+</div>
+
+## 4.2 Logistic Regression for Probability of Connection {-}
+
+Data preparation
+
+```{r, echo = TRUE, eval = FALSE, warning = FALSE}
+StarlinkConSp_filtered <- StarlinkConSp %>%
+  mutate(
+    connected = ifelse(!is.na(con_sp_sec), 1, 0)
+  )
+
+mutate(connected = ifelse(!is.na(con_sp_sec), 1, 0))
+
+plot_data <- StarlinkConSp_filtered %>%
+pivot_longer(
+cols = c(SDI, LAI, RI, VC),
+names_to = "predictor",
+values_to = "value"
+)
+```
+
+Logistic regression predictions with confidence intervals
+
+```{r, echo = TRUE, eval = FALSE, warning = FALSE}
+prediction_data <- plot_data %>%
+group_by(predictor) %>%
+do({
+model <- glm(connected ~ value, data = ., family = binomial)
+
+value_range <- range(.$value, na.rm = TRUE)
+new_vals <- data.frame(
+  value = seq(value_range[1], value_range[2], length.out = 200)
+)
+
+preds <- predict(
+  model,
+  newdata = new_vals,
+  type = "link",
+  se.fit = TRUE
+)
+
+new_vals$pred_prob <- plogis(preds$fit)
+new_vals$lwr <- plogis(preds$fit - 1.96 * preds$se.fit)
+new_vals$upr <- plogis(preds$fit + 1.96 * preds$se.fit)
+new_vals$predictor <- unique(.$predictor)
+
+new_vals
+
+
+}) %>%
+ungroup()
+```
+
+Plot
+
+```{r, echo = TRUE, eval = FALSE, warning = FALSE}
+set.seed(123)
+
+predictor_labels <- c(
+  SDI = "Stand Density Index (0–100)",
+  LAI     = "Leaf Area Index (m² m⁻²)",
+  RI     = "Rumple Index (0–10)",
+  VC     = "Vegetation Cover (%)"
+)
+
+ggplot() +
+  geom_point(
+    data = plot_data,
+    aes(
+      x = value,
+      y = jitter(connected, amount = 0.1),
+      color = factor(connected)
+    ),
+    size  = 2,
+    alpha = 0.6
+  ) +
+  geom_ribbon(
+    data = prediction_data,
+    aes(
+      x    = value,
+      ymin = lwr,
+      ymax = upr
+    ),
+    fill  = "gray70",
+    alpha = 0.3
+  ) +
+  geom_line(
+    data = prediction_data,
+    aes(
+      x = value,
+      y = pred_prob
+    ),
+    color    = "black",
+    linewidth = 1
+  ) +
+  facet_wrap(
+    ~ predictor,
+    scales   = "free_x",
+    labeller = labeller(predictor = predictor_labels)
+  ) +
+  scale_color_manual(
+    values = c("0" = "#DAA520", "1" = "darkgreen"),
+    labels = c("0" = "Not Connected", "1" = "Connected")
+  ) +
+  labs(
+    x     = "Predictor Value",
+    y     = "Predicted Probability of Connection",
+    color = "Observed Connection"
+  ) +
+  coord_cartesian(ylim = c(-0.1, 1.1)) +
+  theme_minimal() +
+  theme(
+    panel.grid       = element_blank(),
+    strip.background = element_rect(fill = "gold", color = NA),
+    strip.text       = element_text(size = 16, face = "bold"),
+    axis.title       = element_text(size = 18, face = "bold", color = "black")
+  )
+```
+
+<div style="text-align: center;">
+
+```{r fig-figure-2, echo=FALSE, out.width="60%", fig.cap="Figure 4. Predicted probability of Starlink internet connection as a function of scaled plot-level variables: Leaf Area Index (LAI), Stand Density Index (SDI), Rumple Index (RI), and vegetation cover (%). Points represent observed outcomes (green = connected, gold = not connected), while the black line shows the predicted probability of connection from the multivariable logistic regression model, with shaded areas indicating 95% confidence intervals.", fig.align='center'}
+knitr::include_graphics("C:/Users/andreawall/OneDrive - University of Idaho/COGS (College of Graduate Studies)/Research/Starlink/Figures and pictures/Final figures for Starlink manuscript/Figure_2.png")
+```
+</div>
+
+## 4.3 Boxplot for Internet Speeds per Distance {-}
+
+```{r, echo = TRUE, eval = FALSE, warning = FALSE}
+plot_data <- StarlinkData2 %>%
+  filter(
+    !is.na(Distance)
+  ) %>%
+  select(
+    PlotID,
+    Distance,
+    avg_down_sp,
+    avg_up_sp
+  ) %>%
+  pivot_longer(
+    cols      = c(avg_down_sp, avg_up_sp),
+    names_to  = "speed_type",
+    values_to = "avg_speed"
+  ) %>%
+  filter(
+    !is.na(avg_speed)
+  )
+
+ggplot(
+  plot_data,
+  aes(
+    x    = factor(Distance),
+    y    = avg_speed,
+    fill = speed_type
+  )
+) +
+  geom_boxplot(
+    position = position_dodge(width = 0.8)
+  ) +
+  scale_fill_manual(
+    values = c(
+      "avg_down_sp" = "darkgreen",
+      "avg_up_sp"   = "gold"
+    ),
+    labels = c(
+      "avg_down_sp" = "Download",
+      "avg_up_sp"   = "Upload"
+    )
+  ) +
+  labs(
+    x    = "Distance (m)",
+    y    = "Average Speed (Mbps)",
+    fill = "Speed Type"
+  ) +
+  theme_classic()
+```
+
+<div style="text-align: center;">
+
+```{r fig-figure-4, echo=FALSE, out.width="60%", fig.cap="Figure 5. Average internet speed (Mbps) at each distance interval (10, 20, 30, 40, and 50 meters from plot center). Measurements from North, South, East, and West transects were averaged per distance interval. Download speeds are indicated by green boxes and upload speeds by gold boxes.", fig.align='center'}
+knitr::include_graphics("C:/Users/andreawall/OneDrive - University of Idaho/COGS (College of Graduate Studies)/Research/Starlink/Figures and pictures/Final figures for Starlink manuscript/Figure_4.png")
+```
+</div>
+
+## 4.4 Boxplot for Internet Speeds per Transect {-}
+
+Remove NA transects and compute averages
+
+```{r, echo = TRUE, eval = FALSE, warning = FALSE}
+transect_avg <- speed_long %>%
+  filter(!is.na(transect)) %>%             # remove NA transects
+  group_by(transect, speed_type) %>%
+  summarise(mean_speed = mean(speed, na.rm = TRUE), .groups = "drop")
+```
+
+Plot (with only N, S, E, W)
+
+```{r, echo = TRUE, eval = FALSE, warning = FALSE}
+p_speed <- speed_long %>%
+  filter(!is.na(transect)) %>%             # remove NA transects
+  ggplot(aes(x = transect, y = speed, fill = speed_type)) +
+  geom_boxplot(alpha = 0.7, outlier.color = "black") +
+  facet_wrap(~ speed_type, labeller = as_labeller(
+    c(avg_down = "Download Speed", avg_up = "Upload Speed")
+  )) +
+  labs(
+    x = "Transect (Cardinal Direction)",
+    y = "Internet Speed (Mbps)"
+  ) +
+  scale_fill_manual(
+    values = c("avg_down" = "darkgreen", "avg_up" = "gold")
+  ) +
+  theme_classic(base_size = 14) +
+  theme(legend.position = "none")
+
+plot(p_speed)
+```
+
+<div style="text-align: center;">
+
+```{r fig-figure-5, echo=FALSE, out.width="60%", fig.cap="Figure 6. Average download (green) and upload (gold) speeds in Mbps per cardinal direction (North, South, East, and West).", fig.align='center'}
+knitr::include_graphics("C:/Users/andreawall/OneDrive - University of Idaho/COGS (College of Graduate Studies)/Research/Starlink/Figures and pictures/Final figures for Starlink manuscript/Figure_5.png")
+```
+</div>
+
+# References 
+
+<div style="margin-left: 2em; text-indent: -2em;">
+
+Barker, M. G., & Pinard, M. A. (2001). Forest canopy research: Sampling problems, and some solutions. Plant Ecology, 153(1), 23–38.
+
+Cheng, L., et al. (2021). Structure and performance analysis of signal acquisition and Doppler tracking in LEO augmented GNSS receiver. Sensors, 21(2), 525.
+
+He, M., Cui, G., Wu, M., & Wang, W. (2024). Joint beam power and pointing management in multi-beam LEO systems. International Journal of Satellite Communications and Networking, 42, 217–231.
+
+Hoenigsberger, F., Gollob, C., Nothdurft, A., Stampfer, K., & Holzinger, A. (2024). Sensors for digital transformation in smart forestry. Sensors, 24, 798.
+
+Hijmans, R. J. (2025). terra: Spatial Data Analysis (R package version 1.8-29).
+
+Kassem, M. (2022). Performance and capacity of LEO satellite-based internet. IEEE Transactions on Aerospace and Electronic Systems, 58(7), 5120–5132.
+
+Keefe, R. F., Wempe, A. M., & Becker, R. M. (2018). Positioning and communication technologies for forestry. International Journal of Forest Engineering, 29(3), 195–204.
+
+Keefe, R. F., Wempe, A. M., Becker, R. M., Zimbelman, E. G., Nagler, E. S., Gilbert, S. L., & Caudill, C. C. (2019). Positioning methods and activity data in forested environments. Forests, 10(5), 458.
+
+Keefe, R. F., Zimbelman, E. G., & Picchi, G. (2022). Individual tree- and product-level data in forest operations. Current Forestry Reports, 8(2), 148–165.
+
+Li, H., Zhang, Z., & Sun, X. (2021). Performance analysis of Starlink under varying conditions. IEEE Communications Magazine, 59(11), 112–118.
+
+Ma, S., et al. (2023). Network characteristics of LEO constellations. IEEE INFOCOM 2023 Proceedings, 1–10.
+
+Ma, S., et al. (2024). LEO satellite network access in the wild. IEEE Network.
+
+Monnet, J.-M. (2025). lidaRtRee (R package).
+
+Pebesma, E. (2018). Simple features for R: Standardized support for spatial vector data. The R Journal, 10(1), 439–446.
+
+Pebesma, E., & Bivand, R. (2023). sf: Simple Features for R.
+
+Pirti, A. (2008). Accuracy of GPS positioning in forested areas. Survey Review, 40(307), 268–276.
+
+Roussel, J.-R., Auty, D., et al. (2020). lidR: Airborne LiDAR data manipulation and visualization for forestry applications. R package.
+
+Roussel, J.-R., & Auty, D. (2025). lidR (R package).
+
+Shaengchart, Y., & Bhumpenpein, N. (2025). Starlink adoption in rural Thailand. Social Sciences & Humanities Open, 11, 101355.
+
+Sigrist, P., Coppin, P., & Hermy, M. (2010). Impact of forest canopy on GPS positioning accuracy. International Journal of Remote Sensing, 31, 1–15.
+
+Venanzi, R., Latterini, F., Civitarese, V., & Picchio, R. (2023). Smart technologies for sustainability monitoring in forest operations. Forests, 14, 1503.
+
+Wempe, A. M., & Keefe, R. F. (2017). GNSS error and rigging crew proximity in forest operations. Forests, 8(10), 357.
+
+Zimbelman, E. G., & Keefe, R. F. (2018). Real-time positioning in logging operations. PLOS ONE, 13(1), e0191017.
+
+Zimbelman, E. G., Keefe, R. F., Strand, E. K., Kolden, C. A., & Wempe, A. M. (2017). Hazards in motion: Development of mobile geofences for logging safety. Sensors, 17, 822.
+
+</div>
